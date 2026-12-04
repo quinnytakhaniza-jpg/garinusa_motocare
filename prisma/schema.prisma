@@ -1,0 +1,32 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Booking {
+  id             String   @id @default(uuid())
+  bookingCode    String   @unique
+  queueNumber    String
+  ownerName      String
+  whatsapp       String
+  bikeModel      String
+  packageId      String
+  packageTitle   String
+  packagePrice   String
+  visitDate      String
+  visitTime      String
+  mechanic       String
+  complaintNotes String?
+  status         String   @default("Pending")
+  createdAt      DateTime @default(now())
+}
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
